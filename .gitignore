@@ -1,0 +1,4 @@
+*.zip
+adsp-files/
+*.log
+__pycache__/
