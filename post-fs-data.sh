@@ -11,10 +11,6 @@ stop() { note "SKIPPED: $*"; exit 0; }
 ns() { /system/bin/nsenter -t 1 -m -- "$@"; }
 
 [ "$(getprop ro.product.device)" = peridot ] || stop 'Device is not peridot.'
-case "$(getprop ro.build.fingerprint)" in
-  Redmi/peridot/peridot:17/*/OS4.0.3.0.XNPCNXM:user/release-keys) ;;
-  *) stop 'Unexpected base firmware.' ;;
-esac
 [ -x /system/bin/nsenter ] || stop 'nsenter is unavailable.'
 is_ueventd_parent() {
     case "$1" in ''|*[!0-9]*) return 1 ;; esac

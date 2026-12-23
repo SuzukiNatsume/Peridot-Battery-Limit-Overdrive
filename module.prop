@@ -1,6 +1,6 @@
 id=peridot_adsp_305_overlay
 name=Peridot Battery Limit Overdrive
-version=1.0
-versionCode=10
+version=1.1
+versionCode=11
 author=Codex
-description=Reversible ADSP firmware overlay for peridot OS4.0.3.0.XNPCNXM (Android 17). Device-specific battery limit adjustment.
+description=Peridot-only battery limit adjustment for HyperOS 3.0.6+ (including 4.x). Automatic ADSP firmware overlay at boot. Other devices are unsupported.

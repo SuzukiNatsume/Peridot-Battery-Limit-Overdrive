@@ -6,11 +6,11 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "Peridot-Battery-Limit-Overdrive-v1.0.zip"
+OUT = ROOT / "Peridot-Battery-Limit-Overdrive-v1.1.zip"
 
 def build(payload):
     entries = {}
-    for name in ("module.prop", "action.sh", "customize.sh", "post-fs-data.sh",
+    for name in ("module.prop", "customize.sh", "post-fs-data.sh",
                  "stage-adsp.sh", "diagnose.sh", "skip_mount", "stock.sha256",
                  "replacement.sha256", "README.md"):
         entries["README.txt" if name == "README.md" else name] = (ROOT / name).read_bytes().replace(b"\r\n", b"\n")
@@ -22,7 +22,7 @@ def build(payload):
         if hashlib.sha256(data).hexdigest() != digest:
             raise ValueError(f"Checksum mismatch for {name}")
         entries["adsp-files/" + name] = data
-    if len(entries) != 68:
+    if len(entries) != 67:
         raise ValueError("Expected 58 distinct firmware files")
     with ZipFile(OUT, "w") as z:
         for name, data in entries.items():
